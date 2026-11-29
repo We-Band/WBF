@@ -1,4 +1,6 @@
 export const TEAM_TTL_DAYS = 14;
+// 생성 후 이 기간 동안 멤버가 한 명도 저장되지 않으면 cron이 팀을 삭제한다.
+export const EMPTY_TEAM_TTL_DAYS = 1;
 export const SCHEDULE_DAYS = 7;
 export const SCHEDULE_BIT_LENGTH = 210;
 export const MAX_NAME_LENGTH = 20;

@@ -20,6 +20,7 @@
 - 사용자별 가능 시간 입력/수정
 - 팀 생성 시 랜덤 ID 발급, 링크 하나로 계속 공유 (일정을 추가해도 링크가 바뀌지 않음)
 - 생성 후 2주가 지나면 자동 삭제
+- 생성 후 하루가 지나도록 아무도 일정을 저장하지 않은 팀은 자동 삭제
 - 전체 보기/사용자별 보기 전환
 - 시간대별 참여 가능 인원 수 시각화
 
@@ -35,6 +36,7 @@
   - `expires_at = max(생성 시각 + 14일, 보드 마지막 날 자정(KST))`
   - 조회/수정 API는 만료된 팀을 바로 404로 처리합니다.
   - Vercel Cron이 매일 03:00 KST에 `/api/cron/cleanup`을 호출해 만료된 팀을 삭제합니다. (`members`는 cascade 삭제)
+  - 같은 cron에서 생성된 지 하루(`created_at + 1일`)가 지났는데 멤버가 한 명도 없는 팀도 삭제합니다. cron이 하루 한 번 돌기 때문에 실제 삭제는 생성 후 24~48시간 사이에 일어납니다.
 - 팀당 최대 30명
 
 ### API
@@ -45,7 +47,7 @@
 | `GET` | `/api/teams/:id` | 팀 정보 + 멤버 일정 조회 |
 | `PUT` | `/api/teams/:id/members/:name` | `{ schedule }`로 멤버 일정 저장 (upsert) |
 | `DELETE` | `/api/teams/:id/members/:name` | 멤버 삭제 |
-| `GET` | `/api/cron/cleanup` | 만료 팀 삭제 (Vercel Cron 전용) |
+| `GET` | `/api/cron/cleanup` | 만료 팀·하루 넘게 빈 팀 삭제 (Vercel Cron 전용) |
 
 ## (v1) URL 인코딩 최적화 로직
 

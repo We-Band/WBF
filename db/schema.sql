@@ -4,7 +4,7 @@
 create table if not exists teams (
   id          text        primary key,               -- nanoid (추측 불가능한 랜덤 ID)
   start_date  date        not null,                  -- 일정 보드 시작일 (7일)
-  created_at  timestamptz not null default now(),
+  created_at  timestamptz not null default now(),    -- 하루가 지나도 members가 없으면 cron이 삭제
   expires_at  timestamptz not null                   -- 이 시각 이후 조회 불가 + cron이 삭제
 );
 
